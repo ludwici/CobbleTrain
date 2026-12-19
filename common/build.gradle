@@ -1,0 +1,9 @@
+architectury {
+    common(rootProject.enabled_platforms.split(','))
+}
+
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    modImplementation "com.cobblemon:mod:${rootProject.cobblemon_version}"
+    modCompileOnly "software.bernie.geckolib:geckolib-common-${rootProject.geckolib_version}"
+}

@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "cobbletrain",
+  "version": "${version}",
+  "name": "CobbleTrain",
+  "description": "Train your Pokémon against each other in Cobblemon battles.",
+  "authors": [
+    "ludwici"
+  ],
+  "contact": {
+    "sources": "https://github.com/ludwici/CobbleTrain",
+    "issues": "https://github.com/ludwici/CobbleTrain/issues"
+  },
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.ludwici.cobbletrain.fabric.CobbleTrainFabric"
+    ]
+  },
+  "mixins": [
+    "cobbletrain.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.3",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "cobblemon": ">=1.8.4"
+  }
+}
