@@ -31,7 +31,7 @@ public abstract class PartySendBindingMixin {
         if (slot < 0) {
             return;
         }
-        var selected = storage.getMyParty().get(slot);
+        var selected = storage.getParty().get(slot);
         if (selected == null || selected.getCurrentHealth() <= 0) {
             return;
         }
