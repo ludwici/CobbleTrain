@@ -34,13 +34,19 @@ dependencies {
 processResources {
     def props = [
         version: project.version,
+        mod_id: rootProject.mod_id,
+        mod_name: rootProject.mod_name,
+        mod_description: rootProject.mod_description,
+        mod_author: rootProject.mod_author,
+        mod_license: rootProject.mod_license,
+        mod_url: rootProject.mod_url,
         minecraft_version: rootProject.minecraft_version,
-        neoforge_version: rootProject.neoforge_version,
-        architectury_api_version: rootProject.architectury_api_version,
-        cobblemon_version: rootProject.cobblemon_version
+        neoforge_version: rootProject.neoforge_version
     ]
     inputs.properties props
     filesMatching('META-INF/neoforge.mods.toml') { expand props }
+    from(rootProject.file('LICENSE'))
+    from(rootProject.file('COPYING'))
 }
 
 shadowJar {

@@ -1,17 +1,18 @@
 {
   "schemaVersion": 1,
-  "id": "cobbletrain",
+  "id": "${mod_id}",
   "version": "${version}",
-  "name": "CobbleTrain",
-  "description": "Train your Pokémon against each other in Cobblemon battles.",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
   "authors": [
-    "ludwici"
+    "${mod_author}"
   ],
   "contact": {
-    "sources": "https://github.com/ludwici/CobbleTrain",
-    "issues": "https://github.com/ludwici/CobbleTrain/issues"
+    "homepage": "${mod_url}",
+    "sources": "${mod_url}",
+    "issues": "${mod_url}/issues"
   },
-  "license": "All Rights Reserved",
+  "license": "${mod_license}",
   "environment": "*",
   "entrypoints": {
     "main": [
@@ -22,11 +23,12 @@
     "cobbletrain.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.17.3",
-    "fabric-api": "*",
-    "fabric-language-kotlin": "*",
-    "minecraft": "~1.21.1",
+    "fabricloader": ">=${fabric_loader_version}",
+    "fabric-api": ">=${fabric_api_version}",
+    "fabric-language-kotlin": ">=${fabric_kotlin}",
+    "minecraft": "${minecraft_version}",
     "java": ">=21",
     "cobblemon": ">=1.8.4"
-  }
+  },
+  "icon": "assets/cobbletrain/icon.png"
 }

@@ -1,34 +1,35 @@
 modLoader="javafml"
 loaderVersion="[4,)"
-license="All Rights Reserved"
-issueTrackerURL="https://github.com/ludwici/CobbleTrain/issues"
+license="${mod_license}"
+issueTrackerURL="${mod_url}/issues"
 
 [[mods]]
-modId="cobbletrain"
+modId="${mod_id}"
 version="${version}"
-displayName="CobbleTrain"
-displayURL="https://github.com/ludwici/CobbleTrain"
-authors="ludwici"
-description="Train your Pokémon against each other in Cobblemon battles."
+displayName="${mod_name}"
+displayURL="${mod_url}"
+logoFile="assets/cobbletrain/icon.png"
+authors="${mod_author}"
+description="${mod_description}"
 
 [[mixins]]
 config="cobbletrain.mixins.json"
 
-[[dependencies.cobbletrain]]
+[[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
 versionRange="[${neoforge_version},)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.cobbletrain]]
+[[dependencies.${mod_id}]]
 modId="minecraft"
 type="required"
 versionRange="[1.21.1,1.21.2)"
 ordering="NONE"
 side="BOTH"
 
-[[dependencies.cobbletrain]]
+[[dependencies.${mod_id}]]
 modId="cobblemon"
 type="required"
 versionRange="[1.8.4,)"

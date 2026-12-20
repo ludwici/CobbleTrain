@@ -27,10 +27,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - name: Build JAR
         run: ./gradlew :${{ matrix.loader }}:build --no-daemon --stacktrace
+      - name: Read mod version
+        id: version
+        run: echo "version=$(sed -n 's/^mod_version=//p' gradle.properties)" >> "$GITHUB_OUTPUT"
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
-          name: cobbletrain-${{ matrix.loader }}-1.0.0
-          path: ${{ matrix.loader }}/build/libs/cobbletrain-${{ matrix.loader }}-1.0.0.jar
+          name: cobbletrain-${{ matrix.loader }}-${{ steps.version.outputs.version }}
+          path: ${{ matrix.loader }}/build/libs/cobbletrain-${{ matrix.loader }}-${{ steps.version.outputs.version }}.jar
           if-no-files-found: error
           retention-days: 30

@@ -4,6 +4,7 @@ import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
 import com.cobblemon.mod.common.api.pokemon.experience.BattleExperienceSource;
 import com.cobblemon.mod.common.battles.pokemon.BattlePokemon;
 import com.cobblemon.mod.common.pokemon.Pokemon;
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 
 import java.util.List;
 import java.util.UUID;
@@ -39,6 +40,13 @@ public final class TrainingSession {
     }
 
     private static void restoreHealth(Pokemon pokemon, int health, int faintTimer) {
+        PokemonEntity entity = pokemon.getEntity();
+        if (entity != null && (pokemon.getCurrentHealth() <= 0 || entity.isDeadOrDying() || entity.isRemoved() || entity.deathTime > 0)) {
+            pokemon.recall();
+            if (!entity.isRemoved()) {
+                entity.discard();
+            }
+        }
         pokemon.setCurrentHealth(Math.min(health, pokemon.getMaxHealth()));
         pokemon.setFaintedTimer(faintTimer);
     }
